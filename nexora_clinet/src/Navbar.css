@@ -1,0 +1,24 @@
+.underline-hover {
+  position: relative;
+  color: #000; /* link color */
+  text-decoration: none;
+}
+
+.underline-hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px; /* space below text */
+  width: 0%;
+  height: 2px; /* thickness of underline */
+  background-color: brown; /* blue color */
+  transition: width 0.3s ease;
+}
+
+.underline-hover:hover::after {
+  width: 100%;
+}
+.nav-link.active {
+  color: #4A90E2 !important; /* or any highlight color */
+  font-weight: 600;
+}

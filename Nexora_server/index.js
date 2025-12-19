@@ -1,13 +1,30 @@
-const http=require('http');
-const server=http.createServer((req,res)=>{
-    res.writeHead(200,{'Content-Type':'text/plain'});
-    res.end('Hello World\n');
-if(req.url==='/' && req.method==='GET'){
-    res.write('Welcome to the Home Page\n');        }
+const express=require('express');
+const app=express();
+const mongoose =require('mongoose');
+const login =require("./routes/login_bk")
+const cors=require('cors');
+const Todo=require("./routes/Todo")
+const coord=require("./routes/coordinators")
+const companyRoutes = require("./routes/connect");
 
-}   );
+app.use(cors());
+app.use(express.json());
+
+app.use("/",login);
+app.use("/todos",Todo);
+app.use("/coordinators",coord);
+app.use("/companies", companyRoutes);
 
 
-server.listen(3000,()=>{
-    console.log('Server running at http://   localhost:3000/');
-}       );          
+
+mongoose.connect("mongodb://localhost:27017/Nexora",{
+
+}
+).then(()=>{console.log("database connected")}).catch((err)=>{
+    console.log(err);
+}
+);
+
+app.listen(5000,()=>{
+    console.log("server is running ");
+})

@@ -1,0 +1,9 @@
+ .table-responsive::-webkit-scrollbar {
+  width: 0px; /* Chrome, Safari */
+  height: auto; /* Horizontal scrollbar */
+}
+
+.table-responsive {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}

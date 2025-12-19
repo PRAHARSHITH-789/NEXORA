@@ -1,0 +1,32 @@
+/* Ensure tile element is the positioning context */
+.react-calendar__tile {
+  position: relative;
+  overflow: visible;
+}
+
+/* Visual style for marked day (the base tile) */
+.marked-day {
+  background-color: #4dabf7 !important;
+  color: white !important;
+  border-radius: 50% !important;
+}
+
+/* Invisible overlay that covers the whole tile and shows the native tooltip */
+.tile-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* transparent so underlying tile style shows */
+  background: transparent;
+  cursor: pointer; /* show pointer if you want */
+  z-index: 2;
+}
+
+/* optional hover visual */
+.marked-day:hover {
+  transform: scale(1.06);
+  transition: 0.12s ease;
+  
+}
